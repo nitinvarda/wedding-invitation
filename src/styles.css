@@ -1,0 +1,498 @@
+:root {
+  color-scheme:light;
+  --green:#193d32;
+  --gold:#947036;
+  --ivory:#faf5e9;
+  --muted:#57554a
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--ivory);
+  color:var(--green);
+  font-family:Georgia,'Noto Sans Telugu','Nirmala UI',serif;
+  text-align:center
+}
+button,a {
+  -webkit-tap-highlight-color:transparent
+}
+button {
+  cursor:pointer
+}
+h1,h2,p {
+  color:inherit
+}
+h1 {
+  font-size:clamp(52px,9vw,96px);
+  font-weight:400;
+  line-height:1.1;
+  margin:24px 0
+}
+h2 {
+  font-size:clamp(27px,5vw,40px);
+  font-weight:400;
+  margin:18px 0
+}
+p {
+  font-size:17px;
+  line-height:1.8
+}
+.dark {
+  background:var(--green);
+  color:var(--ivory)
+}
+.eyebrow {
+  font:11px Arial,'Noto Sans Telugu',sans-serif;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  line-height:1.8
+}
+.dark .eyebrow,.dark .gold {
+  color:#e2c58e
+}
+.muted {
+  color:var(--muted);
+  font-size:15px
+}
+.dark .muted {
+  color:#e5d9bf
+}
+.gold,.amp,.ornament {
+  color:var(--gold)
+}
+.amp {
+  display:block;
+  font-size:36px;
+  font-style:italic;
+  margin:12px
+}
+.dark .amp {
+  color:#e2c58e
+}
+.section {
+  position:relative;
+  padding:70px 24px;
+  overflow:hidden
+}
+.btn {
+  display:inline-block;
+  text-decoration:none;
+  border:1px solid var(--green);
+  background:var(--green);
+  color:var(--ivory);
+  border-radius:40px;
+  padding:15px 26px;
+  font:14px Arial,'Noto Sans Telugu',sans-serif;
+  transition:transform .2s,box-shadow .2s;
+  position:relative;
+  z-index:1
+}
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 7px 20px #0002
+}
+.dark .btn {
+  background:#e2c58e;
+  color:var(--green);
+  border-color:#e2c58e
+}
+.outline {
+  background:transparent;
+  color:var(--green);
+  border-color:var(--gold)
+}
+nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px max(20px,calc((100vw - 960px)/2));
+  border-bottom:1px solid #b3915240
+}
+.switch {
+  display:flex;
+  gap:3px;
+  padding:3px;
+  border:1px solid #b3915270;
+  border-radius:30px;
+  background:var(--ivory)
+}
+.switch button {
+  border:0;
+  border-radius:25px;
+  background:transparent;
+  color:var(--green);
+  padding:8px 13px;
+  font:13px Arial,'Noto Sans Telugu',sans-serif
+}
+.switch .active {
+  background:var(--green);
+  color:var(--ivory)
+}
+.cover {
+  min-height:100svh;
+  background:radial-gradient(ellipse at 50% 20%,#355c4b,#142d25 80%);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:95px 24px 45px;
+  position:relative;
+  overflow:hidden
+}
+.cover-content {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%
+}
+.cover .switch {
+  position:absolute;
+  top:27px;
+  right:28px;
+  z-index:5
+}
+.frame {
+  position:absolute;
+  inset:15px;
+  border:1px solid #b3915280;
+  border-radius:180px 180px 8px 8px;
+  pointer-events:none
+}
+.frame:after {
+  content:'';
+  position:absolute;
+  inset:7px;
+  border:1px solid #b3915235;
+  border-radius:inherit
+}
+.art {
+  width:min(80%,310px);
+  color:var(--gold);
+  display:block;
+  margin:0 auto 16px
+}
+.dark .art {
+  color:#d6b77b
+}
+.envelope {
+  width:155px;
+  height:100px;
+  background:#d7bb83;
+  border-radius:3px;
+  position:relative;
+  margin:30px auto;
+  box-shadow:0 12px 30px #0004;
+  animation:float 4s ease-in-out infinite;
+  perspective:500px
+}
+.envelope:after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:#e7d0a3;
+  clip-path:polygon(0 100%,50% 38%,100% 100%)
+}
+.flap {
+  position:absolute;
+  inset:0;
+  background:#f4e6c7;
+  clip-path:polygon(0 0,100% 0,50% 65%);
+  transform-origin:top;
+  transition:transform .7s;
+  z-index:2
+}
+.seal {
+  position:absolute;
+  top:43%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:#783b35;
+  color:#f3deb5;
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  z-index:3;
+  font-size:13px
+}
+.opening .flap {
+  transform:rotateX(180deg)
+}
+.opening .seal {
+  opacity:0
+}
+.opening .cover-content {
+  animation:recedeCover .75s .35s both
+}
+@keyframes recedeCover {
+  to {
+    opacity:0;
+    transform:scale(.96)
+  }
+}
+.invitation-preview {
+  position:absolute;
+  z-index:10;
+  top:50%;
+  left:50%;
+  width:min(350px,78vw);
+  aspect-ratio:3 / 4;
+  background:var(--ivory);
+  border:1px solid #d3b36f;
+  border-radius:2px;
+  box-shadow:0 22px 50px #0006;
+  transform:translate(-50%,-50%) scale(.18);
+  opacity:0;
+  will-change:transform,opacity;
+  backface-visibility:hidden;
+  animation:revealInvitation 3.25s .0s cubic-bezier(.16,1,.3,1) forwards
+}
+@keyframes revealInvitation {
+  0% {
+    opacity:0;
+    transform:translate(-50%,18%) scale(.18)
+  }
+  28% {
+    opacity:1
+  }
+  100% {
+    opacity:1;
+    transform:translate(-50%,-50%) scale(7)
+  }
+}
+@keyframes float {
+  50% {
+  transform:translateY(-7px)
+}
+
+}
+@keyframes appear {
+  from {
+  opacity:0;
+  transform:translateY(15px)
+}
+to {
+  opacity:1;
+  transform:none
+}
+
+}
+.inside {
+  animation:insideReveal .3s ease-out both
+}
+@keyframes insideReveal {
+  from {
+    opacity:0
+  }
+  to {
+    opacity:1
+  }
+}
+.hero {
+  background:radial-gradient(ellipse at top,#fffdf5,#f2e8d4)
+}
+.ornament {
+  letter-spacing:8px;
+  margin:24px 0
+}
+.petal {
+  position:absolute;
+  top:-20px;
+  pointer-events:none;
+  width:9px;
+  height:16px;
+  background:#c99c64;
+  border-radius:90% 10% 90% 10%;
+  animation:fall 9s linear infinite;
+  opacity:.28
+}
+@keyframes fall {
+  to {
+  transform:translate(75px,110vh) rotate(500deg)
+}
+
+}
+.date {
+  letter-spacing:2px;
+  font-size:19px
+}
+.reading {
+  max-width:480px;
+  margin:25px auto
+}
+.sand {
+  background:#efe5d1
+}
+.countdown {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin:28px auto;
+  max-width:390px
+}
+.unit {
+  flex:1;
+  min-width:0;
+  border:1px solid #b3915260;
+  padding:17px 4px;
+  border-radius:6px;
+  background:var(--ivory)
+}
+.unit strong {
+  display:block;
+  font-size:32px;
+  font-weight:400;
+  font-variant-numeric:tabular-nums
+}
+.unit small {
+  font:11px Arial,'Noto Sans Telugu',sans-serif;
+  color:var(--muted)
+}
+.lamp {
+  border:0;
+  background:none;
+  width:130px;
+  height:125px;
+  position:relative;
+  display:block;
+  margin:20px auto;
+  padding:0
+}
+.flame {
+  position:absolute;
+  left:56px;
+  top:8px;
+  width:20px;
+  height:36px;
+  background:linear-gradient(#fff4ad,#f4a82c,#bc641d);
+  border-radius:60% 40% 55% 45%;
+  opacity:0;
+  transition:opacity .6s;
+  box-shadow:0 0 35px #f5b338
+}
+.lit .flame {
+  opacity:1;
+  animation:flicker .8s infinite alternate
+}
+@keyframes flicker {
+  to {
+  transform:rotate(-6deg) scale(.92,1.06)
+}
+
+}
+.event {
+  border:1px solid #b3915260;
+  border-radius:130px 130px 8px 8px;
+  padding:40px 20px;
+  margin:28px auto;
+  max-width:370px;
+  background:#fffcf4
+}
+.couple {
+  width:240px;
+  max-width:90%
+}
+.burst {
+  position:absolute;
+  inset:0;
+  pointer-events:none
+}
+.rice {
+  position:absolute;
+  top:-12px;
+  width:5px;
+  height:10px;
+  background:#f5d776;
+  border-radius:50%;
+  animation:rice 2.2s ease-in forwards
+}
+@keyframes rice {
+  to {
+  transform:translate(var(--drift),600px) rotate(540deg);
+  opacity:0
+}
+
+}
+.monogram {
+  display:grid;
+  place-items:center;
+  border:3px double var(--gold);
+  border-radius:50%;
+  width:110px;
+  height:130px;
+  margin:auto;
+  font-size:30px
+}
+.signature {
+  font-size:28px;
+  font-style:italic
+}
+button:focus-visible,a:focus-visible {
+  outline:3px solid #b39152;
+  outline-offset:4px
+}
+html[lang=te] h1 {
+  font-size:clamp(40px,8vw,72px)
+}
+html[lang=te] .eyebrow {
+  letter-spacing:.5px
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+  scroll-behavior:auto
+}
+*,*:before,*:after {
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important
+}
+.petal,.rice {
+  display:none
+}
+
+}
+
+
+/* Keep small-screen countdown labels readable. */
+@media (max-width: 380px) { .unit small { font-size: 9px; } }
+
+/* Keep the full invitation visible on laptop-height desktop windows. */
+@media (min-width: 640px) and (max-height: 900px) {
+  .cover {
+    min-height:100svh;
+    height:100svh;
+    padding:58px 24px 20px
+  }
+  .cover .art {
+    width:min(60%,210px);
+    margin:0 auto 6px
+  }
+  .cover h1 {
+    font-size:clamp(48px,6.5vw,72px);
+    line-height:1.05;
+    margin:12px 0
+  }
+  .cover .amp {
+    font-size:28px;
+    margin:6px
+  }
+  .cover .gold {
+    margin:8px 0
+  }
+  .cover .envelope {
+    width:125px;
+    height:80px;
+    margin:16px auto
+  }
+  .cover .btn {
+    padding:11px 20px
+  }
+  .cover .muted {
+    margin:10px 0 0
+  }
+}
