@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CoupleArtwork, Particles } from './Artwork.jsx';
 
 export function Lamp({ t }) {
-  const [lit, setLit] = useState(false);
+  const [lit, setLit] = useState(true);
   return <section className="section" id="welcome">
     <div className="eyebrow">{t.start}</div><h2>{t.ganesha}</h2>
     <button className={`lamp ${lit ? 'lit' : ''}`} onClick={() => setLit(true)} aria-label={t.light}>
